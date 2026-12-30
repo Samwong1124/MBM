@@ -1,0 +1,51 @@
+name: Build MBM
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main", "master" ]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Generate starter source files
+        run: |
+          bash ./bootstrap.sh
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Materialize MBM v1.0 source files"
+            git push
+          fi
+      - name: Build debug APK
+        run: gradle :app:assembleDebug
+      - name: Package Behavior Pack
+        run: |
+          cd BehaviorPack
+          zip -r ../MBM_Behavior.mcpack manifest.json scripts
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: MBM-v1.0-artifacts
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            MBM_Behavior.mcpack
