@@ -15,7 +15,7 @@
     "entry": "scripts/main.js"
   }],
   "dependencies": [
-    { "module_name": "@minecraft/server", "version": "2.11.0" },
-    { "module_name": "@minecraft/server-ui", "version": "2.4.0" }
+    {"module_name": "@minecraft/server", "version": "2.11.0"},
+    {"module_name": "@minecraft/server-ui", "version": "2.4.0"}
   ]
 }

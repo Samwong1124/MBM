@@ -3,18 +3,14 @@ on:
   workflow_dispatch:
   push:
     branches: [ "main", "master" ]
-
 permissions:
-  contents: write
-
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          persist-credentials: true
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -26,16 +22,6 @@ jobs:
           gradle-version: "8.9"
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-      - name: Generate starter source files
-        run: |
-          bash ./bootstrap.sh
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "Materialize MBM v1.0 source files"
-            git push
-          fi
       - name: Build debug APK
         run: gradle :app:assembleDebug
       - name: Package Behavior Pack

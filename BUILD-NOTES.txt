@@ -1,0 +1,1 @@
+GitHub Actions installs Gradle 8.9 using gradle/actions/setup-gradle. A Gradle wrapper is not required for this workflow. The first build is an unsigned debug APK for local testing.

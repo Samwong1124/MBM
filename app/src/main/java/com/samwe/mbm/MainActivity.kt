@@ -45,8 +45,8 @@ class MainActivity : Activity() {
             setPadding(0, 0, 0, 18)
         })
         statusText = TextView(this).apply {
+            text = folderUri?.let { "已選擇世界資料位置：\n$it" } ?: "尚未選擇世界資料夾"
             textSize = 14f
-            text = folderUri?.let { "已選擇世界資料位置：\n" + it } ?: "尚未選擇世界資料夾"
             setPadding(0, 0, 0, 18)
         }
         content.addView(statusText)
@@ -57,27 +57,23 @@ class MainActivity : Activity() {
         })
         content.addView(makeButton("重新檢查 Minecraft 版本") { render() })
         content.addView(TextView(this).apply {
-            text = "\n功能狀態\n• Behavior Pack：請另外匯入 MBM_Behavior.mcpack\n• Root／LSPosed：本版本未安裝 Hook 或注入模組\n• 備份／還原：尚未啟用，請先使用 Minecraft 匯出世界\n• Android App 與遊戲即時通訊：尚未實作"
+            text = "\n功能狀態\n• Behavior Pack：請另外匯入 MBM_Behavior.mcpack\n• Root／LSPosed：此版本未安裝 Hook 或注入模組\n• 備份／還原：尚未啟用，請先使用 Minecraft 匯出世界\n• Android App 與遊戲即時通訊：尚未實作"
             textSize = 14f
         })
         setContentView(scroll)
     }
 
     private fun makeButton(label: String, action: () -> Unit): Button =
-        Button(this).apply {
-            text = label
-            isAllCaps = false
-            setOnClickListener { action() }
-        }
+        Button(this).apply { text = label; isAllCaps = false; setOnClickListener { action() } }
 
     private fun detectMinecraft(): String {
         return try {
             val info = packageManager.getPackageInfo("com.mojang.minecraftpe", 0)
-            "Minecraft：已安裝\n版本：" + (info.versionName ?: "未知") + " (versionCode " + info.longVersionCode + ")"
+            "Minecraft：已安裝\n版本：${info.versionName ?: "未知"} (versionCode ${info.longVersionCode})"
         } catch (_: PackageManager.NameNotFoundException) {
             "Minecraft：未找到 Google Play 正式版套件"
         } catch (e: Exception) {
-            "Minecraft：檢查失敗（" + e.javaClass.simpleName + "）"
+            "Minecraft：檢查失敗（${e.javaClass.simpleName}）"
         }
     }
 
@@ -88,7 +84,7 @@ class MainActivity : Activity() {
             val uri = data?.data ?: return
             contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
             folderUri = uri
-            statusText?.text = "已選擇資料夾：\n" + uri + "\n注意：Android 可能限制存取 Minecraft 私有目錄。"
+            statusText?.text = "已選擇資料夾：\n$uri\n注意：Android 可能限制存取 Minecraft 私有目錄。"
         }
     }
 
