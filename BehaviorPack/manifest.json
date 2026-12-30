@@ -1,0 +1,21 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "MBM Manager v1.0",
+    "description": "Local world administration helpers for worlds you own.",
+    "uuid": "1dbb0cc5-6f0e-4c62-a54f-1a0e1a77b601",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 0]
+  },
+  "modules": [{
+    "type": "script",
+    "language": "javascript",
+    "uuid": "c1c6b89f-1d4d-4cc6-9e4a-8caa9d7b9b02",
+    "version": [1, 0, 0],
+    "entry": "scripts/main.js"
+  }],
+  "dependencies": [
+    { "module_name": "@minecraft/server", "version": "2.11.0" },
+    { "module_name": "@minecraft/server-ui", "version": "2.4.0" }
+  ]
+}
